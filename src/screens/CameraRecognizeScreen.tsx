@@ -16,6 +16,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { Colors, Radius, Shadow } from '@/constants/tokens';
 import { recognizeFoodFromImage, getApiKey, AIFoodItem, AIServiceError } from '@/utils/aiService';
+import * as Haptics from 'expo-haptics';
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
 
@@ -204,6 +205,7 @@ export default function CameraRecognizeScreen({ visible, onClose, onSelectItem, 
       }
     }
 
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     setCameraState('analyzing');
 
     try {
@@ -220,9 +222,11 @@ export default function CameraRecognizeScreen({ visible, onClose, onSelectItem, 
       if (!isMounted.current) return;
 
       if (result.items.length === 0) {
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
         setCameraState('error');
         setErrorMsg('未识别到食物，请确保食物清晰可见后重试');
       } else {
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
         setResults(result.items);
         setCameraState('results');
       }

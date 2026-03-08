@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
+import * as Haptics from 'expo-haptics';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -55,7 +56,14 @@ export default function FoodCard({ item, onPress, onRemove }: FoodCardProps) {
       </View>
 
       {onRemove && (
-        <Pressable style={styles.removeBtn} onPress={() => onRemove(item.id)} hitSlop={8}>
+        <Pressable
+          style={styles.removeBtn}
+          onPress={() => {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+            onRemove(item.id);
+          }}
+          hitSlop={8}
+        >
           <Svg width={14} height={14} viewBox="0 0 24 24" fill="none">
             <Path d="M18 6L6 18M6 6l12 12" stroke={Colors.textLight} strokeWidth={2} strokeLinecap="round" />
           </Svg>

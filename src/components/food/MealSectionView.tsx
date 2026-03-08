@@ -4,7 +4,7 @@ import FoodCard from './FoodCard';
 import AddFoodButton from './AddFoodButton';
 import SectionTitle from '@/components/ui/SectionTitle';
 import { MealSection } from '@/types/food';
-import { Colors } from '@/constants/tokens';
+import { Colors, Radius } from '@/constants/tokens';
 
 interface MealSectionViewProps {
   section: MealSection;
@@ -28,14 +28,22 @@ export default function MealSectionView({ section, onAddFood, onFoodPress, onRem
       ) : null}
 
       <View style={styles.cards}>
-        {section.items.map((item) => (
-          <FoodCard
-            key={item.id}
-            item={item}
-            onPress={() => onFoodPress?.(item.id)}
-            onRemove={onRemoveFood}
-          />
-        ))}
+        {section.items.length === 0 ? (
+          <View style={styles.emptyState}>
+            <Text style={styles.emptyIllustration}>🌾</Text>
+            <Text style={styles.emptyTitle}>尚未记录</Text>
+            <Text style={styles.emptyHint}>轻触下方添加{section.label}</Text>
+          </View>
+        ) : (
+          section.items.map((item) => (
+            <FoodCard
+              key={item.id}
+              item={item}
+              onPress={() => onFoodPress?.(item.id)}
+              onRemove={onRemoveFood}
+            />
+          ))
+        )}
       </View>
 
       <AddFoodButton
@@ -63,4 +71,17 @@ const styles = StyleSheet.create({
   badgeTime: { fontSize: 12, fontWeight: '600', color: Colors.textSecondary },
   badgeCal: { fontSize: 11, color: Colors.textLight },
   cards: { gap: 10 },
+  emptyState: {
+    alignItems: 'center',
+    paddingVertical: 20,
+    borderRadius: Radius.md,
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderColor: Colors.sand,
+    backgroundColor: 'rgba(250,248,245,0.6)',
+    gap: 4,
+  },
+  emptyIllustration: { fontSize: 28 },
+  emptyTitle: { fontSize: 13, fontWeight: '600', color: Colors.textSecondary },
+  emptyHint: { fontSize: 11, color: Colors.textLight, letterSpacing: 0.2 },
 });

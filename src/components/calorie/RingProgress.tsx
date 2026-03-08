@@ -4,8 +4,7 @@ import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
 import Animated, {
   useSharedValue,
   useAnimatedProps,
-  withTiming,
-  Easing,
+  withSpring,
 } from 'react-native-reanimated';
 import { ringOffset } from '@/utils/calorie';
 
@@ -36,9 +35,10 @@ export default function RingProgress({
   const dashOffset = useSharedValue(circumference);
 
   useEffect(() => {
-    dashOffset.value = withTiming(ringOffset(progress, circumference), {
-      duration: 1500,
-      easing: Easing.bezier(0.4, 0, 0.2, 1),
+    dashOffset.value = withSpring(ringOffset(progress, circumference), {
+      damping: 22,
+      stiffness: 55,
+      mass: 1,
     });
   }, [progress]);
 

@@ -17,6 +17,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { Colors, Radius, Shadow } from '@/constants/tokens';
 import { lookupBarcode, BarcodeFoodData, BarcodeServiceError } from '@/utils/barcodeService';
+import * as Haptics from 'expo-haptics';
 
 // ─── Constants ─────────────────────────────────────────────────────────────────
 
@@ -159,6 +160,7 @@ export default function BarcodeScannerModal({ visible, onClose, onProductFound }
     try {
       const data = await lookupBarcode(code);
       if (!isMounted.current) return;
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       onProductFound(data);
     } catch (err) {
       if (!isMounted.current) return;

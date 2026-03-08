@@ -43,17 +43,17 @@ export const Spacing = {
 
 export const Shadow = {
   card: {
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.08,
-    shadowRadius: 32,
+    shadowColor: '#3D2B1F',   // warm espresso — no cold black
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.09,
+    shadowRadius: 40,
     elevation: 4,
   },
   cardSm: {
-    shadowColor: '#000',
+    shadowColor: '#3D2B1F',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 12,
+    shadowOpacity: 0.06,
+    shadowRadius: 16,
     elevation: 2,
   },
   addBtn: {
