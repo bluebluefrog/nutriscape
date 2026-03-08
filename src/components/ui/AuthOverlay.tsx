@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 8,
-    shadowColor: '#000',
+    shadowColor: '#3D2B1F',
     shadowOpacity: 0.08,
     shadowRadius: 12,
     elevation: 4,

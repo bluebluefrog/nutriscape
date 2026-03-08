@@ -30,9 +30,11 @@ export default function MealSectionView({ section, onAddFood, onFoodPress, onRem
       <View style={styles.cards}>
         {section.items.length === 0 ? (
           <View style={styles.emptyState}>
-            <Text style={styles.emptyIllustration}>🌾</Text>
-            <Text style={styles.emptyTitle}>尚未记录</Text>
-            <Text style={styles.emptyHint}>轻触下方添加{section.label}</Text>
+            <View style={styles.emptyIconWrap}>
+              <Text style={styles.emptyIllustration}>🌿</Text>
+            </View>
+            <Text style={styles.emptyTitle}>这里还是空的</Text>
+            <Text style={styles.emptyHint}>每一口都值得被记录</Text>
           </View>
         ) : (
           section.items.map((item) => (
@@ -73,15 +75,25 @@ const styles = StyleSheet.create({
   cards: { gap: 10 },
   emptyState: {
     alignItems: 'center',
-    paddingVertical: 20,
+    paddingVertical: 28,
+    paddingHorizontal: 16,
     borderRadius: Radius.md,
-    borderWidth: 1.5,
+    borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: Colors.sand,
-    backgroundColor: 'rgba(250,248,245,0.6)',
-    gap: 4,
+    borderColor: '#DDD8CF',
+    backgroundColor: 'rgba(250,248,245,0.5)',
+    gap: 6,
   },
-  emptyIllustration: { fontSize: 28 },
-  emptyTitle: { fontSize: 13, fontWeight: '600', color: Colors.textSecondary },
-  emptyHint: { fontSize: 11, color: Colors.textLight, letterSpacing: 0.2 },
+  emptyIconWrap: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    backgroundColor: 'rgba(139,168,136,0.12)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 2,
+  },
+  emptyIllustration: { fontSize: 26 },
+  emptyTitle: { fontSize: 13, fontWeight: '600', color: Colors.textSecondary, letterSpacing: 0.3 },
+  emptyHint: { fontSize: 11, color: Colors.textLight, letterSpacing: 0.4, fontStyle: 'italic' },
 });

@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
   },
   activeTab: {
     backgroundColor: Colors.white,
-    shadowColor: '#000',
+    shadowColor: '#3D2B1F',
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.06,
     shadowRadius: 4,

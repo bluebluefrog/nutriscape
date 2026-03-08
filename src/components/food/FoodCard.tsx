@@ -59,7 +59,7 @@ export default function FoodCard({ item, onPress, onRemove }: FoodCardProps) {
         <Pressable
           style={styles.removeBtn}
           onPress={() => {
-            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+            Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
             onRemove(item.id);
           }}
           hitSlop={8}

@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
+import * as Haptics from 'expo-haptics';
 import { Colors, Radius } from '@/constants/tokens';
 
 interface AddFoodButtonProps {
@@ -9,7 +10,7 @@ interface AddFoodButtonProps {
 
 export default function AddFoodButton({ label = '添加食物', onPress }: AddFoodButtonProps) {
   return (
-    <Pressable style={styles.btn} onPress={onPress}>
+    <Pressable style={styles.btn} onPress={() => { Haptics.selectionAsync(); onPress?.(); }}>
       <View style={styles.icon}>
         <Text style={styles.plus}>+</Text>
       </View>
@@ -38,7 +39,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#000',
+    shadowColor: '#3D2B1F',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.06,
     shadowRadius: 8,

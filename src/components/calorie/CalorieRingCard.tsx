@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import Animated, { useSharedValue, useAnimatedStyle, withSpring } from 'react-native-reanimated';
 import { BlurView } from 'expo-blur';
 import RingProgress from './RingProgress';
 import { Colors, Radius } from '@/constants/tokens';
@@ -47,9 +48,7 @@ export default function CalorieRingCard({
             <MacroStat value={`${carbs}g`} name="碳水" color={Colors.morandiApricot} />
             <MacroStat value={`${fat}g`} name="脂肪" color={Colors.morandiRose} />
           </View>
-          <View style={styles.barTrack}>
-            <View style={[styles.barFill, { width: `${Math.round(progress * 100)}%` }]} />
-          </View>
+          <SpringBar progress={progress} />
           <Text style={[styles.barText, excess > 0 && styles.barTextExceeded]}>
             {excess > 0
               ? <>已超出 <Text style={{ fontWeight: '700' }}>{formatCalories(excess)} 大卡</Text></>
@@ -76,13 +75,42 @@ function MacroStat({ value, name, color }: { value: string; name: string; color:
   );
 }
 
+function SpringBar({ progress }: { progress: number }) {
+  const trackW = useSharedValue(0);
+  const fillW = useSharedValue(0);
+
+  useEffect(() => {
+    if (trackW.value > 0) {
+      fillW.value = withSpring(trackW.value * Math.min(progress, 1), {
+        damping: 22, stiffness: 55,
+      });
+    }
+  }, [progress]);
+
+  const animStyle = useAnimatedStyle(() => ({ width: fillW.value }));
+
+  return (
+    <View
+      style={styles.barTrack}
+      onLayout={(e) => {
+        trackW.value = e.nativeEvent.layout.width;
+        fillW.value = withSpring(trackW.value * Math.min(progress, 1), {
+          damping: 22, stiffness: 55,
+        });
+      }}
+    >
+      <Animated.View style={[styles.barFill, animStyle]} />
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   blur: {
     borderRadius: Radius.lg,
     overflow: 'hidden',
-    shadowColor: '#000',
+    shadowColor: '#3D2B1F',
     shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.12,
+    shadowOpacity: 0.10,
     shadowRadius: 32,
     elevation: 6,
   },

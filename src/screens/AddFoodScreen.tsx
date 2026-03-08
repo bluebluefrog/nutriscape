@@ -973,7 +973,7 @@ const ws = StyleSheet.create({
   thumb: {
     position: 'absolute', top: -9, width: 24, height: 24, borderRadius: 12,
     backgroundColor: Colors.white, borderWidth: 2.5, borderColor: Colors.morandiApricot,
-    shadowColor: '#000', shadowOpacity: 0.1, shadowRadius: 4, elevation: 3,
+    shadowColor: '#3D2B1F', shadowOpacity: 0.08, shadowRadius: 4, elevation: 3,
   },
   labels: { flexDirection: 'row', justifyContent: 'space-between', width: 280, marginTop: 6 },
   labelText: { fontSize: 11, color: Colors.textLight },
